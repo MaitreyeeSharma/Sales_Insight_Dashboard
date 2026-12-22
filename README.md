@@ -1,5 +1,26 @@
 # Sales Intelligence Dashboard
 
+## Problem
+
+Sales can grow while profit falls. Regional managers need to separate changes in revenue from changes in margin before choosing where to investigate.
+
+```mermaid
+flowchart LR
+    N0["Order lines"] --> N1["Python metrics"] --> N2["Panel dashboard"]
+```
+
+## Profit variance bridge
+
+Compare two periods in one currency. Revenue effect uses prior margin. Margin effect uses current revenue. Zero prior revenue leaves the split undefined.
+
+![Profit variance bridge running locally with fictional input](review/preview.png)
+
+Download the repository and open [review/index.html](review/index.html) locally. Expand **Edit input records**, change the example JSON and select **Apply changes**. Filter the table to export just the visible rows. This standalone tool processes up to 500 records in memory and has no live connection to the main application.
+
+Run `node review/analysis.test.cjs` from the repository root to check the calculations and input validation with Node.js 22.
+
+## Project overview
+
 A business analytics portfolio project for measuring order performance across years, regions and product categories. The original Tableau workbook is retained alongside a new Python-based application.
 
 ## Features
