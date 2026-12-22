@@ -9,6 +9,10 @@ A business analytics portfolio project for measuring order performance across ye
 - Downloadable Excel reports reflecting the selected filters.
 - Separate data validation, KPI calculations and presentation modules.
 
+## Dashboard preview
+
+![Actual running dashboard on demo data](docs/dashboard.png)
+
 ## Run locally
 
 Python 3.11+ is recommended.

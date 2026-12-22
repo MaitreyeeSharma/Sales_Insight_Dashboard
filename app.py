@@ -35,11 +35,11 @@ def dashboard(*_):
     monthly = monthly_trend(data)
     breakdown = aggregate(data, group.value)
     annual = annual_comparison(data)
-    trend = px.line(monthly, x="Month", y=["Revenue", "Profit"], markers=True, title="Monthly performance")
-    bars = px.bar(breakdown, x=group.value, y=["Revenue", "Profit"], barmode="group", title=f"Performance by {group.value}")
+    trend = px.line(monthly, x="Month", y=["Revenue", "Profit"], markers=True, title="Monthly performance", template="plotly_white", color_discrete_sequence=["#176B87", "#E09F3E"], labels={"value": "Amount", "variable": "Measure"})
+    bars = px.bar(breakdown, x=group.value, y=["Revenue", "Profit"], barmode="group", title=f"Performance by {group.value}", template="plotly_white", color_discrete_sequence=["#176B87", "#E09F3E"], labels={"value": "Amount", "variable": "Measure"})
     return pn.Column(cards, pn.pane.Plotly(trend, height=360), pn.pane.Plotly(bars, height=360),
                      pn.pane.Markdown("### Annual comparison"),
-                     pn.widgets.Tabulator(annual.round(2), disabled=True, show_index=False),
+                     pn.widgets.Tabulator(annual.assign(Year=annual.Year.astype(str)).round(2), disabled=True, show_index=False),
                      pn.pane.Markdown("### Detailed breakdown"),
                      pn.widgets.Tabulator(breakdown.round(2), disabled=True, show_index=False))
 
