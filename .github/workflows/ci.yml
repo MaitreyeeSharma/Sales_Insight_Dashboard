@@ -1,0 +1,20 @@
+name: Sales analytics CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -c "from sales_analytics.data import load_orders; from sales_analytics.metrics import summarize; print(summarize(load_orders('Sales Data.xls')))"
+      - run: python -c "import app; app.dashboard(); assert app.export_report().getbuffer().nbytes > 0"
